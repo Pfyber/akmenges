@@ -34,7 +34,10 @@ New posts get WordPress-style URLs automatically (`/2026/12/01/post-title/`), an
 
 ## Free hosting
 
-The site must be served from the **root of a domain** (for example `akmenges.si` or `something.netlify.app`), not from a sub-folder such as `user.github.io/akmenges/`, because all links start with `/`.
+The site works both at a domain root (`akmenges.si`) and in a sub-folder (`pfyber.github.io/akmenges/`).
+`canonifyURLs` in `hugo.toml` turns every link that starts with `/` into a full address based on `baseURL`,
+and the GitHub workflow passes the correct address automatically. For other hosts, build with
+`hugo --baseURL https://your-address/`.
 
 ### Option A: GitHub Pages (recommended)
 

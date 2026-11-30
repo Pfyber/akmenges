@@ -15,7 +15,7 @@
                     }
 
 .bg-overlay{background-image: none !important;}
-.bg-overlay:before {background-image: url(/wp-content/uploads/2020/05/4849-scaled.jpg); background-size: cover;
+.bg-overlay:before {background-image: url(../wp-content/uploads/2020/05/4849-scaled.jpg); background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
 }

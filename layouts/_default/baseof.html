@@ -29,7 +29,7 @@
     {{- $css := .Params.page_css -}}
     {{- if .IsHome }}{{ $css = hugo.Data.home.page_css }}{{ end -}}
     {{- with $css }}
-    <style id="cms-page-dynamic-css">{{ . | safeCSS }}</style>
+    <style id="cms-page-dynamic-css">{{ . | replaceRE `url\((['"]?)/` (printf "url(${1}%s" site.BaseURL) | safeCSS }}</style>
     {{- end }}
     <noscript><style> .wpb_animate_when_almost_visible { opacity: 1; }</style></noscript>
 </head>

@@ -5,6 +5,9 @@ title = "Atletski klub Mengeš"
 timeZone = "Europe/Ljubljana"
 summaryLength = 55
 enableRobotsTXT = true
+# Vse povezave, ki se začnejo z "/", dobijo polni naslov strani (baseURL).
+# Tako stran deluje tudi v podmapi, npr. https://pfyber.github.io/akmenges/
+canonifyURLs = true
 
 [params]
   description = "Atletski klub Mengeš"

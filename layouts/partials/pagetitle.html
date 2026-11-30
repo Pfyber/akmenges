@@ -1,6 +1,6 @@
 {{- $title := .Title -}}
 {{- if eq .Kind "term" }}{{ $title = .Title }}{{ end -}}
-<div id="pagetitle" style="{{ with .Params.pagetitle_style }}{{ . | safeCSS }}{{ end }}" class="page-title page-title-layout2 bg-overlay absolute-header">
+<div id="pagetitle" style="{{ with .Params.pagetitle_style }}{{ . | replaceRE `url\((['"]?)/` (printf "url(${1}%s" site.BaseURL) | safeCSS }}{{ end }}" class="page-title page-title-layout2 bg-overlay absolute-header">
     <div class="container">
         <div class="page-title-inner">
             <h1 class="page-title ft-heading-b">{{ $title }}</h1><ul class="cms-breadcrumb"><li><a class="breadcrumb-entry" href="/">Home</a></li>
