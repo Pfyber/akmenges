@@ -74,6 +74,11 @@
 
 <script src="/wp-includes/js/jquery/jquery.js"></script>
 <script src="/wp-includes/js/jquery/jquery-migrate.min.js"></script>
+<script>
+/* Nalagalni krog skrijemo takoj, ko je stran pripravljena (DOM), in ne šele,
+   ko se naložijo vse slike in videi (tema je čakala na window "load"). */
+jQuery(function ($) { $(".cms-loader").fadeOut(200); });
+</script>
 <script src="/wp-content/plugins/themecore/assets/js/cms-front.js"></script>
 <script src="/wp-content/themes/fitben/assets/js/bootstrap.min.js"></script>
 <script src="/wp-content/themes/fitben/assets/js/headroom.min.js"></script>
