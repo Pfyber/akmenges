@@ -1,0 +1,35 @@
+{{- /*
+  YouTube videi in galerija slik pod besedilom novice (polji "youtube" in "gallery" iz Pages CMS).
+  Galerijo odpre pregledovalnik slik teme (Magnific Popup: .images-light-box > a.light-box).
+*/ -}}
+{{- $p := . -}}
+
+{{- with $p.Params.youtube }}
+  {{- range (cond (reflect.IsSlice .) . (slice .)) }}
+    {{- $m := findRESubmatch `(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/))([A-Za-z0-9_-]{11})` . 1 -}}
+    {{- with $m }}
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio akm-video">
+    <div class="wp-block-embed__wrapper">
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ index (index . 0) 1 }}" title="YouTube video" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</figure>
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{- with $p.Params.gallery }}
+<div class="images-light-box akm-gallery">
+  {{- range (cond (reflect.IsSlice .) . (slice .)) }}
+    {{- $src := . -}}
+    {{- $res := resources.Get (strings.TrimPrefix "/" ($src | urls.Parse).Path) -}}
+    {{- if and $res (in (slice "jpeg" "png" "webp") $res.MediaType.SubType) }}
+      {{- $thumb := $res.Fill "400x400 Center" -}}
+      {{- $full := $res -}}
+      {{- if or (gt $res.Width 1600) (gt $res.Height 1600) }}{{ $full = $res.Fit "1600x1600" }}{{ end }}
+    <a class="light-box" href="{{ $full.RelPermalink }}"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $p.Title }}" loading="lazy"></a>
+    {{- else }}
+    <a class="light-box" href="{{ $src }}"><img src="{{ $src }}" alt="{{ $p.Title }}" loading="lazy"></a>
+    {{- end }}
+  {{- end }}
+</div>
+{{- end }}

@@ -59,6 +59,17 @@ content:
       - name: body
         label: Besedilo
         type: rich-text
+      - name: gallery
+        label: Galerija
+        description: Več slik naenkrat. Pod besedilom se prikažejo kot mreža sličic, ki se ob kliku povečajo.
+        type: image
+        options:
+          multiple: true
+      - name: youtube
+        label: YouTube videi
+        description: Prilepite povezavo do videa na YouTubu (npr. https://www.youtube.com/watch?v=...). Video se prikaže pod besedilom.
+        type: string
+        list: true
 
 settings:
   content:

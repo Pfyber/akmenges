@@ -212,3 +212,11 @@ a{color:#222;}a:hover{color:#fb5b21;}a:active{color:#fb5b21;}
 /* Videi (YouTube) v novicah: čez celo širino in odzivno 16:9, da ne štrlijo čez zaslon na telefonu */
 .wp-block-embed.wp-has-aspect-ratio iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; max-width: 100%; display: block; }
 .wp-block-video video, .entry-content video { max-width: 100%; height: auto; }
+
+/* Galerija pod novico (polje "Galerija" v Pages CMS) */
+.akm-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 30px 0; }
+.akm-gallery a { display: block; overflow: hidden; }
+.akm-gallery img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; transition: transform .3s ease; }
+.akm-gallery a:hover img { transform: scale(1.05); }
+@media (max-width: 767px) { .akm-gallery { grid-template-columns: repeat(2, 1fr); } }
+.akm-video { margin: 30px 0; }

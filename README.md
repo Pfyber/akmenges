@@ -22,6 +22,7 @@ All 296 news posts and every page linked from the menu are included.
 1. Go to https://pagescms.org and click **Sign in with GitHub**.
 2. Open the `akmenges` repository (the first time, GitHub asks to install the Pages CMS app on it).
 3. Click **Novice → Add**, fill in the title, date, picture and text, and click **Save**.
+   Optional: **Galerija** (several pictures, shown as a clickable grid under the text) and **YouTube videi** (paste YouTube links; each shows as a player).
 
 The post is live about 2 minutes later; the old version of the site stays online meanwhile.
 The editor is configured in `.pages.yml`. It saves posts to `content/novice/cms/` and pictures to `static/slike/`.
