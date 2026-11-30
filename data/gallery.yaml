@@ -1,0 +1,73 @@
+# Slike v galeriji (prikazane na naslovni strani in na /gallery/).
+# full = velika slika v lightboxu, thumb = kvadratna sličica 600x600.
+
+- full: "/wp-content/uploads/2021/12/Novoletno-voščilo-AK-Mengeš.jpg"
+  thumb: "/wp-content/uploads/2021/12/Novoletno-voščilo-AK-Mengeš-600x600.jpg"
+  alt: "Novoletno voščilo AK Mengeš"
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/12/Marko-Tomažin-AK-Mengeš.jpg"
+  thumb: "/wp-content/uploads/2021/12/Marko-Tomažin-AK-Mengeš-600x600.jpg"
+  alt: "Marko Tomažin AK Mengeš"
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/12/Miklavževanje-AK-Mengeš.jpg"
+  thumb: "/wp-content/uploads/2021/12/Miklavževanje-AK-Mengeš-600x600.jpg"
+  alt: "Miklavževanje AK Mengeš"
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/10/Atletski-klub-Mengeš-Dan-s-parašportniki.jpg"
+  thumb: "/wp-content/uploads/2021/10/Atletski-klub-Mengeš-Dan-s-parašportniki-600x600.jpg"
+  alt: "Atletski klub Mengeš - Dan s parašportniki"
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/09/AK-Mengeš_dan-slovenskega-športa.jpg"
+  thumb: "/wp-content/uploads/2021/09/AK-Mengeš_dan-slovenskega-športa-600x600.jpg"
+  alt: "AK Mengeš_Dan slovenskega športa"
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/05/AK-Mengeš_slovenska-bakla.jpg"
+  thumb: "/wp-content/uploads/2021/05/AK-Mengeš_slovenska-bakla-600x600.jpg"
+  alt: "AK Mengeš_SLOVENSKA BAKLA"
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/04/Atletski-klub-Mengeš-majčke.jpg"
+  thumb: "/wp-content/uploads/2021/04/Atletski-klub-Mengeš-majčke-600x600.jpg"
+  alt: ""
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/08/Atletski-klub-Mengeš-začetek-2021.jpg"
+  thumb: "/wp-content/uploads/2021/08/Atletski-klub-Mengeš-začetek-2021-600x600.jpg"
+  alt: "Atletski klub Mengeš"
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/06/AMM-2021_AK-Mengeš-1.jpg"
+  thumb: "/wp-content/uploads/2021/06/AMM-2021_AK-Mengeš-1-600x600.jpg"
+  alt: ""
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2021/03/Atletski-klub-Mengeš_prvi-trening.jpg"
+  thumb: "/wp-content/uploads/2021/03/Atletski-klub-Mengeš_prvi-trening-600x600.jpg"
+  alt: ""
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2020/12/Atletski-klub-Mengeš-voščilo.jpg"
+  thumb: "/wp-content/uploads/2020/12/Atletski-klub-Mengeš-voščilo-600x600.jpg"
+  alt: ""
+  width: 600
+  height: 400
+- full: "/wp-content/uploads/2020/05/Atletski-klub-Mengeš-dvorana-2-scaled.jpg"
+  thumb: "/wp-content/uploads/2020/05/Atletski-klub-Mengeš-dvorana-2-scaled-600x600.jpg"
+  alt: "Atletski klub Mengeš dvorana 2"
+  width: 600
+  height: 450
+- full: "/wp-content/uploads/2020/05/screen_4ebb37d14db48d9a_1588929850000-960x650-1.jpg"
+  thumb: "/wp-content/uploads/2020/05/screen_4ebb37d14db48d9a_1588929850000-960x650-1-600x600.jpg"
+  alt: "Gradnja nove športne dvorane (Atletski klub Mengeš)"
+  width: 600
+  height: 600
+- full: "/wp-content/uploads/2020/05/Atletski-klub-Mengeš-dvorana-3-scaled.jpg"
+  thumb: "/wp-content/uploads/2020/05/Atletski-klub-Mengeš-dvorana-3-scaled-600x600.jpg"
+  alt: "Atletski klub Mengeš dvorana 3"
+  width: 600
+  height: 450

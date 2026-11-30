@@ -1,0 +1,8 @@
+<div class="wp1170 sponsors">
+    <h3>Sponzorji</h3>
+    <div class="flex">
+    {{- range hugo.Data.sponsors }}
+        <a href="{{ .url }}" title="{{ .name }}" target="_blank" rel="noopener"><img alt="{{ .name }}" src="{{ .logo }}" /></a>
+    {{- end }}
+    </div>
+</div>

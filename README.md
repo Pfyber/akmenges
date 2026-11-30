@@ -1,1 +1,75 @@
-# akmenges
+# Atletski klub Mengeš – Hugo site
+
+A static copy of https://akmenges.si/ (formerly WordPress with the "Fitben" theme), rebuilt with [Hugo](https://gohugo.io/) so it can be hosted for free.
+It uses the original theme CSS, fonts, images and URLs, so it looks and behaves like the WordPress site.
+All 296 news posts and every page linked from the menu are included.
+
+## Run it locally
+
+1. Install Hugo **extended**, version 0.170 or newer.
+   - Windows: `winget install Hugo.Hugo.Extended`
+   - macOS: `brew install hugo`
+2. In this folder, run:
+
+   ```
+   hugo server
+   ```
+
+3. Open http://localhost:1313/
+
+## Common edits
+
+| What | Where |
+|---|---|
+| Add a news post | `hugo new content novice/my-post-title.md`, then edit the new file in `content/novice/`. Put images in `static/slike/` and reference them as `/slike/name.jpg`. Set `image:` in the front matter for the featured image. |
+| Edit an old news post | `content/novice/YYYY-MM-DD-....html` (HTML exported from WordPress) |
+| Edit a page (Treningi, Trenerji, Info, …) | `content/<page>.html` |
+| Edit the homepage text | `layouts/partials/home-content.html` |
+| Gallery images | `data/gallery.yaml` |
+| Sponsors | `data/sponsors.yaml` |
+| Menu, Facebook link, copyright text | `hugo.toml` |
+| Extra CSS | `static/css/akmenges.css` |
+
+New posts get WordPress-style URLs automatically (`/2026/12/01/post-title/`), and the homepage "ZADNJE NOVICE" slider shows the 4 newest posts.
+
+## Free hosting
+
+The site must be served from the **root of a domain** (for example `akmenges.si` or `something.netlify.app`), not from a sub-folder such as `user.github.io/akmenges/`, because all links start with `/`.
+
+### Option A: GitHub Pages (recommended)
+
+1. Create a GitHub repository and push this folder to the `main` branch.
+2. In the repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+   The included workflow (`.github/workflows/hugo.yml`) builds and publishes the site on every push.
+3. Under **Settings → Pages → Custom domain**, enter `akmenges.si` and enable **Enforce HTTPS**.
+4. At the domain registrar, point the DNS records to GitHub Pages:
+   - `A` records for `akmenges.si`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` record for `www`: `<github-username>.github.io`
+
+### Option B: Netlify
+
+Connect the repository in Netlify. The build settings are read from `netlify.toml`. Then add `akmenges.si` as a custom domain.
+
+> Note: `static/wp-content/uploads/2026/04/VN-Medulina-2026.mp4` is 62 MB.
+> GitHub (100 MB limit) and Netlify accept it, but **Cloudflare Pages does not** (25 MB per file).
+> Compress the video, or upload it to YouTube and embed it, if you choose Cloudflare.
+
+## What changed from the WordPress version
+
+- The "Slider Revolution" hero image is now plain HTML/CSS with the same layout and animation.
+- Comments are not included. Every post had 0 comments, and the comment counter was hidden on the original anyway.
+- Search is not included. The search icon was hidden on the original.
+- Unused leftover pages from the theme demo (shop, cart, pricing plans, contact-us, …) are not included, since nothing linked to them.
+- The RSS feed is at `/novice/index.xml` (WordPress used `/feed/`).
+
+## Re-importing from WordPress
+
+As long as the WordPress site is online, newer posts can be imported again with the scripts in `tools/wp-export/` (Python 3, no extra packages):
+
+```
+python tools/wp-export/dump_api.py  <work>/api                # download posts/pages/media JSON
+# save the HTML of these pages into <work>/orig/ as: index.html, treningi.html,
+#   rekreativna-tekaska-vadba-odrasli.html, trainers-grid.html, about-us-2.html, gallery.html
+python tools/wp-export/convert.py   <work> .                  # adds only NEW posts (add --pages to also regenerate pages)
+python tools/wp-export/mirror.py    static <work>/upload_urls.txt   # download the images
+```

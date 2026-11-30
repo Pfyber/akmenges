@@ -1,0 +1,29 @@
+{{- /* Drsnik "ZADNJE NOVICE" na naslovni strani */ -}}
+{{- range first site.Params.homeNewsCount (where site.RegularPages "Section" "novice").ByDate.Reverse }}
+            <div class="cms-carousel-item ">
+                <div class="grid-item-inner">
+                    <a href="{{ .RelPermalink }}">
+                        <div class="item-featured" style="background: url('{{ partial "featured-image.html" (dict "page" . "mode" "card") }}')">
+                        </div>
+                    </a>
+                    <div class="item-holder">
+                        <div class="post-meta clearfix">
+                            <div class="data">
+                                <span class="entry-date">{{ partial "date.html" .Date }}</span>
+                                <span class="entry-author">By ak_menges</span>
+                                <h5 class="entry-title">
+                                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                                </h5>
+                            </div>
+                        </div>
+                        <div class="entry-content">
+                            {{- $words := split (partial "post-excerpt.html" . | replaceRE ` ?\[…\]$` "") " " -}}
+                            {{ delimit (first 20 $words) " " }}{{ if gt (len $words) 20 }}...{{ end }}
+                        </div>
+                        <div class="entry-more">
+                            <a class="read-more btn" href="{{ .RelPermalink }}">Več</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+{{- end }}

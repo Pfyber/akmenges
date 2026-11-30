@@ -1,0 +1,47 @@
+{{- /*
+  Naslovna slika novice.
+  Klic: partial "featured-image.html" (dict "page" $page "mode" "list"|"single"|"card")
+  - list:   ostra izrez 1170x776 (kot v WordPressu), majhne slike v naravni velikosti
+  - single: celotna slika, pomanjšana na 1170 px; majhne slike se ne raztegnejo
+  - card:   vrne samo URL izreza za drsnik na naslovni strani
+*/ -}}
+{{- $p := .page -}}
+{{- $mode := .mode -}}
+{{- $src := $p.Params.image -}}
+{{- $alt := $p.Params.image_alt | default $p.Title -}}
+{{- $res := false -}}
+{{- with $src }}{{ $res = resources.Get (strings.TrimPrefix "/" (. | urls.Parse).Path) }}{{ end -}}
+{{- $raster := and $res (in (slice "jpeg" "png" "webp") $res.MediaType.SubType) -}}
+
+{{- if eq $mode "card" -}}
+  {{- if and $raster (ge $res.Width 400) -}}
+    {{- ($res.Fill "720x478 Center").RelPermalink -}}
+  {{- else -}}
+    {{- or $p.Params.image_large $src -}}
+  {{- end -}}
+
+{{- else if eq $mode "list" -}}
+  {{- if and $raster (ge $res.Width 400) -}}
+    {{- $w := cond (gt $res.Width 1170) 1170 $res.Width -}}
+    {{- $h := int (math.Round (div (mul (float $w) 776) 1170)) -}}
+    {{- $img := $res.Fill (printf "%dx%d Center" $w $h) -}}
+    {{- /* ožjih slik ne raztegnemo čez 1170 px, ker bi bile zamegljene */ -}}
+    <img width="{{ $img.Width }}" height="{{ $img.Height }}" src="{{ $img.RelPermalink }}" class="attachment-large size-large wp-post-image{{ if lt $res.Width 1060 }} akm-natural{{ end }}" alt="{{ $alt }}" loading="lazy" />
+  {{- else if $raster -}}
+    <img width="{{ $res.Width }}" height="{{ $res.Height }}" src="{{ $res.RelPermalink }}" class="attachment-large size-large wp-post-image akm-natural" alt="{{ $alt }}" loading="lazy" />
+  {{- else if $src -}}
+    <img src="{{ or $p.Params.image_large $src }}" class="attachment-large size-large wp-post-image" alt="{{ $alt }}" loading="lazy" />
+  {{- end -}}
+
+{{- else -}}{{/* single */}}
+  {{- if and $raster (gt $res.Width 1170) -}}
+    {{- $img := $res.Resize "1170x" -}}
+    {{- $srcset := printf "%s 1170w" $img.RelPermalink -}}
+    {{- if ge $res.Width 2340 }}{{ $srcset = printf "%s, %s 2340w" $srcset ($res.Resize "2340x").RelPermalink }}{{ end -}}
+    <img width="{{ $img.Width }}" height="{{ $img.Height }}" src="{{ $img.RelPermalink }}" srcset="{{ $srcset }}" sizes="(max-width: 1200px) 100vw, 1170px" class="attachment-full size-full wp-post-image" alt="{{ $alt }}" />
+  {{- else if and $raster (lt $res.Width 1060) -}}
+    <img width="{{ $res.Width }}" height="{{ $res.Height }}" src="{{ $res.RelPermalink }}" class="attachment-full size-full wp-post-image akm-natural" alt="{{ $alt }}" />
+  {{- else if $src -}}
+    <img{{ with $p.Params.image_width }} width="{{ . }}"{{ end }}{{ with $p.Params.image_height }} height="{{ . }}"{{ end }} src="{{ $src }}" class="attachment-full size-full wp-post-image" alt="{{ $alt }}" />
+  {{- end -}}
+{{- end -}}

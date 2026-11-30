@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article id="post-{{ .File.ContentBaseName }}" class="page type-page status-publish hentry">
+    <div class="entry-content clearfix">
+{{ .Content }}
+    </div><!-- .entry-content -->
+</article>
+{{ end }}

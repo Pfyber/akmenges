@@ -1,0 +1,4 @@
+{{- /* Slovenski zapis datuma kot v WordPressu: "4. novembra, 2026" */ -}}
+{{- $months := slice "januarja" "februarja" "marca" "aprila" "maja" "junija" "julija" "avgusta" "septembra" "oktobra" "novembra" "decembra" -}}
+{{- $m := sub (int (.Format "1")) 1 -}}
+{{- printf "%d. %s, %d" .Day (index $months $m) .Year -}}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="sl-SI">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else if eq .Kind "404" }}Stran ne obstaja &#8211; {{ site.Title }}{{ else }}{{ .Title }}{{ if in (slice "section" "term") .Kind }}{{ with .Paginator }}{{ if gt .PageNumber 1 }} &#8211; Stran {{ .PageNumber }}{{ end }}{{ end }}{{ end }} &#8211; {{ site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} &raquo; Vir" href="{{ .Permalink }}">{{ end }}
+    {{ if .IsPage }}{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}{{ end }}
+    <meta property="og:title" content="{{ .Title }}">
+    <link rel="icon" href="/wp-content/uploads/2020/05/cropped-admin-ajax-32x32.png" sizes="32x32">
+    <link rel="icon" href="/wp-content/uploads/2020/05/cropped-admin-ajax-192x192.png" sizes="192x192">
+    <link rel="apple-touch-icon-precomposed" href="/wp-content/uploads/2020/05/cropped-admin-ajax-180x180.png">
+
+    <link rel="stylesheet" href="/wp-includes/css/dist/block-library/style.min.css">
+    <link rel="stylesheet" href="/wp-content/plugins/themecore/assets/css/cms-style.css">
+    <link rel="stylesheet" href="/wp-content/plugins/themecore/assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/wp-content/themes/fitben/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/wp-content/themes/fitben/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/wp-content/themes/fitben/assets/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="/wp-content/themes/fitben/assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="/wp-content/themes/fitben/assets/css/theme.css">
+    <link rel="stylesheet" href="/wp-content/themes/fitben/assets/css/menu.css">
+    <link rel="stylesheet" href="/wp-content/themes/fitben/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%3A300%2C400%2C400i%2C500%2C500i%2C700%2C700i%2C900%7CRoboto+Condensed%3A400%2C700%7CLato%3A400%2C700%7CCabin%3A400%2C700%7CPoppins%3A400%2C500%2C600%2C700%7CPlayfair+Display%3A400%7CMontserrat%3A500&amp;subset=latin%2Clatin-ext&amp;display=swap">
+    <link rel="stylesheet" href="/wp-content/plugins/js_composer/assets/css/js_composer.min.css">
+    <link rel="stylesheet" href="/css/akmenges.css">
+    {{- $css := .Params.page_css -}}
+    {{- if .IsHome }}{{ $css = hugo.Data.home.page_css }}{{ end -}}
+    {{- with $css }}
+    <style id="cms-page-dynamic-css">{{ . | safeCSS }}</style>
+    {{- end }}
+    <noscript><style> .wpb_animate_when_almost_visible { opacity: 1; }</style></noscript>
+</head>
+{{- $bodyClass := .Params.body_class -}}
+{{- if .IsHome }}{{ $bodyClass = hugo.Data.home.body_class }}{{ end -}}
+{{- if not $bodyClass -}}
+  {{- if .IsPage }}{{ $bodyClass = "post-template-default single single-post single-format-standard visual-composer wpb-js-composer js-comp-ver-6.1 vc_responsive" }}
+  {{- else }}{{ $bodyClass = "archive hfeed visual-composer wpb-js-composer js-comp-ver-6.1 vc_responsive" }}{{ end -}}
+{{- end }}
+<body class="{{ $bodyClass }}{{ if in (slice "section" "term") .Kind }}{{ with .Paginator }}{{ if gt .PageNumber 1 }} paged paged-{{ .PageNumber }}{{ end }}{{ end }}{{ end }}">
+<div id="page" class="site">
+    <div id="cms-loadding" class="cms-loader">
+        <div class="loading-spin">
+            <div class="spinner">
+                <div class="right-side"><div class="bar"></div></div>
+                <div class="left-side"><div class="bar"></div></div>
+            </div>
+            <div class="spinner color-2" style="">
+                <div class="right-side"><div class="bar"></div></div>
+                <div class="left-side"><div class="bar"></div></div>
+            </div>
+        </div>
+    </div>
+    {{ partial "header.html" . }}
+    {{- block "pagetitle" . }}{{ partial "pagetitle.html" . }}{{ end }}
+    <div id="content" class="site-content">
+        <div class="content-inner">
+            <div class="container content-container">
+                <div class="row content-row">
+                    <div id="primary" class="content-area col-12">
+                        <main id="main" class="site-main">
+                        {{- block "main" . }}{{ end }}
+                        </main><!-- #main -->
+                    </div><!-- #primary -->
+                </div>
+            </div>
+            {{ partial "sponsors.html" . }}
+        </div><!-- #content inner -->
+    </div><!-- #content -->
+    {{ partial "footer.html" . }}
+</div><!-- #page -->
+
+<script src="/wp-includes/js/jquery/jquery.js"></script>
+<script src="/wp-includes/js/jquery/jquery-migrate.min.js"></script>
+<script src="/wp-content/plugins/themecore/assets/js/cms-front.js"></script>
+<script src="/wp-content/themes/fitben/assets/js/bootstrap.min.js"></script>
+<script src="/wp-content/themes/fitben/assets/js/headroom.min.js"></script>
+<script src="/wp-content/themes/fitben/assets/js/headroom.js"></script>
+<script src="/wp-content/themes/fitben/assets/js/nice-select.min.js"></script>
+<script src="/wp-content/themes/fitben/assets/js/enscroll.js"></script>
+<script src="/wp-content/themes/fitben/assets/js/match-height-min.js"></script>
+<script src="/wp-content/themes/fitben/assets/js/magnific-popup.min.js"></script>
+<script>var main_data = {"ajax_url":""};</script>
+<script src="/wp-content/themes/fitben/assets/js/main.js"></script>
+<script src="/wp-content/plugins/js_composer/assets/js/dist/js_composer_front.min.js"></script>
+{{- block "scripts" . }}{{ end }}
+</body>
+</html>

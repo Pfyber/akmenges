@@ -1,0 +1,16 @@
+{{- /* Galerija (Modula), slike so v data/gallery.yaml */ -}}
+<style>#jtg-1900 .modula-item .caption { background-color: #ffffff; }#jtg-1900 .modula-item .figc {color:#ffffff;}#jtg-1900 .modula-item .modula-item-content { transform: scale(1) }#jtg-1900 .modula-items .figc p.description { font-size:14px; color:#ffffff; }#jtg-1900 .modula-items .figc .jtg-title { color:#ffffff; }#jtg-1900 .modula-item > .modula-item-content > a { cursor:pointer; } @media screen and (max-width:480px){#jtg-1900 .modula-item .figc .jtg-title { font-size: 12px; }#jtg-1900 .modula-items .figc p.description { color:#ffffff;font-size:10px; }}#jtg-1900 .modula-items .modula-item:hover img{opacity:1;}</style>
+<!-- Gallery Container -->
+<div id="jtg-1900" class="modula modula-gallery modula-custom-grid" data-config="{&quot;height&quot;:800,&quot;randomFactor&quot;:0.5,&quot;type&quot;:&quot;custom-grid&quot;,&quot;columns&quot;:12,&quot;gutter&quot;:10,&quot;enableResponsive&quot;:&quot;0&quot;,&quot;tabletColumns&quot;:&quot;2&quot;,&quot;mobileColumns&quot;:&quot;1&quot;,&quot;lazyLoad&quot;:&quot;0&quot;,&quot;lightboxOpts&quot;:{&quot;loop&quot;:false,&quot;arrows&quot;:true,&quot;toolbar&quot;:true,&quot;keyboard&quot;:false,&quot;wheel&quot;:false,&quot;buttons&quot;:[&quot;close&quot;],&quot;hash&quot;:false,&quot;lang&quot;:&quot;en&quot;,&quot;touch&quot;:false,&quot;protect&quot;:false,&quot;i18n&quot;:{&quot;en&quot;:{&quot;CLOSE&quot;:&quot;Zapri&quot;,&quot;NEXT&quot;:&quot;Naprej&quot;,&quot;PREV&quot;:&quot;Nazaj&quot;,&quot;Error&quot;:&quot;Vsebine ni mogoče naložiti.&quot;}},&quot;clickSlide&quot;:false,&quot;clickOutside&quot;:false,&quot;dblclickContent&quot;:false,&quot;dblclickSlide&quot;:false,&quot;dblclickOutside&quot;:false,&quot;clickContent&quot;:false},&quot;inView&quot;:false,&quot;lightbox&quot;:&quot;fancybox&quot;}">
+    <!-- Items Container -->
+    <div class="modula-items">
+    {{- range hugo.Data.gallery }}
+        <div class="modula-item" data-width="2" data-height="2">
+            <div class="modula-item-content">
+                <a href="{{ .full }}" rel="jtg-1900" data-caption="" class="tile-inner modula-item-link"></a>
+                <img class="pic" data-valign="middle" data-halign="center" alt="{{ .alt }}" src="{{ .thumb }}" data-src="{{ .thumb }}" width="{{ .width }}" height="{{ .height }}"/>
+            </div>
+        </div>
+    {{- end }}
+    </div>
+</div>

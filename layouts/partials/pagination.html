@@ -1,0 +1,21 @@
+{{- /* Oštevilčenje strani v slogu WordPress paginate_links (end_size=1, mid_size=1) */ -}}
+{{- $p := . -}}
+{{- if gt $p.TotalPages 1 }}
+<nav class="navigation posts-pagination">
+    <div class="posts-page-links">
+    {{- with $p.Prev }}<a class="prev page-numbers" href="{{ .URL }}"><i class="fa fa-angle-left"></i></a>{{ end }}
+    {{- $dots := false -}}
+    {{- range $p.Pagers }}
+        {{- $n := .PageNumber -}}
+        {{- if eq $n $p.PageNumber }}
+            <span class="page-numbers current">{{ $n }}</span>{{ $dots = false }}
+        {{- else if or (le $n 1) (ge $n $p.TotalPages) (le (math.Abs (sub $n $p.PageNumber)) 1) }}
+            <a class="page-numbers" href="{{ .URL }}">{{ $n }}</a>{{ $dots = false }}
+        {{- else if not $dots }}
+            <span class="page-numbers dots">&hellip;</span>{{ $dots = true }}
+        {{- end }}
+    {{- end }}
+    {{- with $p.Next }}<a class="next page-numbers" href="{{ .URL }}"><i class="fa fa-angle-right"></i></a>{{ end }}
+    </div>
+</nav>
+{{- end }}

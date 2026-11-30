@@ -1,0 +1,7 @@
+{{- /* Povzetek novice: iz WordPressa (summary) ali samodejno iz vsebine */ -}}
+{{- if .Params.summary -}}
+  {{- .Params.summary -}}
+{{- else -}}
+  {{- $words := split (.Content | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace) " " -}}
+  {{- delimit (first 55 $words) " " -}}{{ if gt (len $words) 55 }} […]{{ end -}}
+{{- end -}}

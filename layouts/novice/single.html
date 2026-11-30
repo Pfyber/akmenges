@@ -1,0 +1,34 @@
+{{ define "main" }}
+<article id="post-{{ .Params.wp_id }}" class="single-hentry content-construction-company post type-post status-publish format-standard{{ with .Params.image }} has-post-thumbnail{{ end }} hentry category-nekategorizirano">
+    {{- with .Params.image }}
+    <div class="entry-featured">
+        <div class="post-image">{{ partial "featured-image.html" (dict "page" $ "mode" "single") }}</div>
+    </div><!-- .entry-featured -->
+    {{- end }}
+    <div class="entry-hoder">
+        <ul class="entry-meta">
+            <li>
+                <a>
+                    <i class="zmdi zmdi-time"></i>
+                    {{ partial "date.html" .Date }}
+                </a>
+            </li>
+            <li>
+                <i class="zmdi zmdi-account"></i>
+                <a href="/author/ak_menges/" title="Prispevki od ak_menges" rel="author">ak_menges</a>
+            </li>
+            <li>
+                <a href="{{ .RelPermalink }}#comments">
+                    <i class="zmdi zmdi-comment-outline"></i>
+                    0 Comments
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="entry-body">
+        <div class="entry-content clearfix">
+{{ .Content }}
+        </div><!-- .entry-content -->
+    </div>
+</article><!-- #post -->
+{{ end }}

@@ -1,0 +1,214 @@
+/* AK Mengeš - CSS, ki je bil v WordPressu vstavljen v <head> (tema Fitben + Dodatni CSS) */
+@media screen and (max-width: 991px) {
+                    }
+                @media screen and (min-width: 992px) {
+                    }
+
+                @media screen and (max-width: 991px) {
+            body #pagetitle {
+                    padding-top:135px;
+                    padding-bottom:135px;
+                }        }
+        .btn, button, .button, input[type="submit"] { border-style: solid; }input:not([type="submit"]), textarea, select, .nice-select { border-style: solid; }        @media screen and (min-width: 1280px) {
+                    }
+        @media screen and (min-width: 992px) {
+                    }
+
+.bg-overlay{background-image: none !important;}
+.bg-overlay:before {background-image: url(/wp-content/uploads/2020/05/4849-scaled.jpg); background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+ul#trenerji {list-style-type: none; margin-left: -12px;}
+ul#trenerji li {width: 33%; float: left;}
+ul#trenerji li:nth-child(4) {
+    clear: both;
+}
+ul#trenerji li .border {border: 1px solid #cccccc; border-top: none; padding: 10px;}
+ul#trenerji li:before {background: none !important;}
+ul#trenerji li img {max-width: 500px; width: 100%; display: block;}
+
+#cms-pricing .item-button,
+#site-header-wrap .icon-wrap,
+#pagetitle h1.page-title + .cms-breadcrumb,
+.site-content .content-inner .content-area .site-main .single-hentry ul.entry-meta li:last-child,
+.site-footer .top-footer {display: none;}
+
+.primary-menu > li:hover > a, .primary-menu > li.current_page_item > a, .primary-menu > li.current-menu-item > a, .primary-menu > li.current_page_ancestor > a, .primary-menu > li.current-menu-ancestor > a {color: #ed2024;}
+#site-header-wrap.header-layout1 .site-header-main .navigation-wrap .main-navigation {justify-content: flex-end;}
+
+footer.site-footer.footer-layout1 .bg-overlay {background-image: none;}
+
+.cms-gallery-grid .cms-grid-inner .grid-item .grid-item-inner .grid-item-content .up-icon {margin-right: 0;}
+
+.cms-gallery-grid .cms-grid-inner .grid-item .grid-item-inner .grid-item-content .gallery-link,
+.entry-content-bottom.clearfix,
+span.filter-item {display: none;}
+
+
+#site-header-wrap.header-layout1 .site-header-main .navigation-wrap {
+width: 100%;
+padding-right: 100px;
+}
+
+#slider-4-slide-8-layer-1 {height: 95px !important;}
+
+.bottom-footer-social a i.zmdi-twitter,
+.bottom-footer-social a i.zmdi-google-plus,
+.bottom-footer-social a i.zmdi-skype {display: none;}
+
+.bottom-footer-social a {float: right;}
+
+.bottom-footer-social a:hover {color: #ed3124 !important;}
+
+@media only screen and (max-width: 1000px) {
+  ul#trenerji li {width: 50%; float: left;}
+	ul#trenerji li:nth-child(3) {
+    clear: both;
+}
+	ul#trenerji li:nth-child(4) {
+    clear: unset;
+}
+}
+
+@media only screen and (max-width: 600px) {
+  ul#trenerji li {width: 100%; float: none;}
+}
+
+@media only screen and (max-width: 500px) {
+	#slider-4-slide-8-layer-2 {text-align: center !important;}
+	#slider-4-slide-8-layer-12 {margin-top: 100px !important;}
+}
+
+
+#pagetitle {background-color: rgba(0, 0, 0, 0.5);}
+#site-header-wrap.header-layout1 .site-header-main {background: rgba(0, 0, 0, 0.3);}
+#site-header-wrap .site-branding img {min-height: 45px;}
+
+
+@media screen and (max-width: 991px) {
+#site-header-wrap.header-layout1, 
+#site-header-wrap.header-layout3 {background-color: transparent;
+	position: absolute; left: 0; right: 0;
+	}
+
+}
+@media screen and (max-width: 991px){
+#main-menu-mobile .btn-nav-mobile:before, #main-menu-mobile .btn-nav-mobile:after, #main-menu-mobile .btn-nav-mobile span {
+
+	background-color: #fff;}
+
+}
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {text-transform: none;}
+
+
+.cms-blog-carousel .owl-stage-outer .data .entry-date,
+.cms-blog-carousel .owl-stage-outer .data .entry-author {display:none;}
+
+a{color:#222;}a:hover{color:#fb5b21;}a:active{color:#fb5b21;}
+
+/* Sponzorji */
+.wp1170 {max-width: 1170px; width: 100%; margin: 0 auto; padding: 0;}
+.sponsors {margin-bottom: 30px;}
+.sponsors h3 {font-size: 40px; text-transform: uppercase; margin-bottom: 30px;}
+.sponsors .flex  {display: flex;  gap: 0 30px; align-items: center; justify-content: space-between; flex-wrap: nowrap; width: 100%;}
+
+.sponsors .flex a {height: auto; display: block; -webkit-transition: .2s ease-in-out;
+    transition: .2s ease-in-out;
+    -moz-transition: .2s ease-in-out;}
+.sponsors .flex a img {width: auto; height: 60px;}
+.sponsors .flex a:hover {filter: grayscale(1);}
+
+
+
+@media screen and (max-width: 1200px) {
+    .wp1170 { padding: 0 10px;}
+    .sponsors h3 {font-size: 28px }
+}
+
+@media screen and (max-width: 650px) {
+.sponsors .flex a img {width: auto; height: 40px;}
+}
+@media screen and (max-width: 600px) {
+    .sponsors .flex {
+    flex-direction: column;}
+.sponsors .flex a  {margin-bottom: 30px;}
+.sponsors .flex a:last-child {margin-bottom: 0;}
+}
+
+/* ------------------------------------------------------------------
+   Naslovna slika (nadomestek za Slider Revolution).
+   Kot v izvirniku se vse velikosti skalirajo s širino zaslona:
+   --gw = širina mreže za posamezno stopnjo, --u = 1px * min(1, širina / --gw)
+   ------------------------------------------------------------------ */
+.akm-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    container-type: inline-size;
+    font-family: Poppins, sans-serif;
+}
+.akm-hero-inner {
+    --gw: 1200; --gh: 500;
+    --u: min(1px, calc(100cqw / var(--gw)));
+    position: relative;
+    height: calc(var(--gh) * var(--u));
+}
+.akm-hero-bg, .akm-hero-overlay { position: absolute; inset: 0; }
+.akm-hero-bg { background-size: cover; background-position: center center; background-repeat: no-repeat; }
+.akm-hero-overlay { background-color: rgba(0, 0, 0, 0.5); }
+.akm-hero-grid { position: relative; width: calc(var(--gw) * var(--u)); height: 100%; margin: 0 auto; }
+.akm-hero-group { position: absolute; left: calc(221 * var(--u)); top: calc(272 * var(--u));
+    width: calc(847 * var(--u)); height: calc(245 * var(--u)); text-align: left; }
+.akm-hero-mask { position: absolute; overflow: hidden; }
+.akm-hero-mask1 { left: calc(-4 * var(--u)); top: calc(-14 * var(--u)); }
+.akm-hero-mask2 { left: 0; top: calc(77 * var(--u)); width: calc(722 * var(--u)); }
+.akm-hero-l1, .akm-hero-l2 { color: #fff; }
+.akm-hero-l1 { font-family: Poppins, sans-serif; font-weight: 600; white-space: nowrap; height: 95px;
+    font-size: calc(80 * var(--u)); line-height: calc(85 * var(--u));
+    animation: akmHeroInLeft 2s cubic-bezier(0.215, 0.61, 0.355, 1) 0.92s both; }
+.akm-hero-l2 { font-family: Montserrat, sans-serif; font-weight: 500;
+    font-size: calc(30 * var(--u)); line-height: calc(35 * var(--u));
+    animation: akmHeroInRight 2s cubic-bezier(0.215, 0.61, 0.355, 1) 1.92s both; }
+@keyframes akmHeroInLeft { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes akmHeroInRight { from { transform: translateX(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .akm-hero-l1, .akm-hero-l2 { animation: none; } }
+
+/* stopnje 2-4: skupina besedila je na sredini */
+@media (max-width: 1024px) {
+    .akm-hero-inner { --gw: 992; --gh: 768; }
+    .akm-hero-group { left: 50%; top: 50%; width: calc(747 * var(--u)); height: calc(252 * var(--u)); transform: translate(-50%, -50%); }
+    .akm-hero-mask1 { left: calc(-3 * var(--u)); }
+    .akm-hero-l1 { font-size: calc(60 * var(--u)); line-height: calc(70 * var(--u)); }
+}
+@media (max-width: 778px) {
+    .akm-hero-inner { --gw: 768; --gh: 600; }
+    .akm-hero-mask2 { top: calc(81 * var(--u)); width: calc(746 * var(--u)); }
+    .akm-hero-l2 { font-size: calc(20 * var(--u)); line-height: calc(26 * var(--u)); }
+}
+@media (max-width: 480px) {
+    .akm-hero-inner { --gw: 575; --gh: 480; }
+    .akm-hero-group { top: calc(50% + 50px); text-align: center; }
+    .akm-hero-mask1, .akm-hero-mask2 { left: 50%; transform: translateX(-50%); }
+    .akm-hero-mask2 { top: calc(79 * var(--u)); width: calc(560 * var(--u)); }
+    .akm-hero-l1 { font-size: calc(50 * var(--u)); line-height: calc(60 * var(--u)); }
+}
+
+/* ------------------------------------------------------------------
+   Galerija (Modula) - prikaz tudi brez JavaScripta
+   ------------------------------------------------------------------ */
+.modula-items:not(.modula-ready) { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.modula-items:not(.modula-ready) .modula-item { aspect-ratio: 1 / 1; overflow: hidden; position: relative; }
+.modula-items:not(.modula-ready) .modula-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* (izvirni "Dodatni CSS" je pri <=500px poravnal podnaslov na sredino) */
+@media only screen and (max-width: 500px) {
+    .akm-hero-l2 { text-align: center; }
+}
+
+/* Majhne naslovne slike prikažemo v naravni velikosti (ne raztegnjene) */
+.post-image img.akm-natural { width: auto !important; max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+/* Videi (YouTube) v novicah: čez celo širino in odzivno 16:9, da ne štrlijo čez zaslon na telefonu */
+.wp-block-embed.wp-has-aspect-ratio iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; max-width: 100%; display: block; }
+.wp-block-video video, .entry-content video { max-width: 100%; height: auto; }

@@ -1,0 +1,96 @@
+baseURL = "https://akmenges.si/"
+locale = "sl-SI"
+defaultContentLanguage = "sl"
+title = "Atletski klub Mengeš"
+timeZone = "Europe/Ljubljana"
+summaryLength = 55
+enableRobotsTXT = true
+
+[params]
+  description = "Atletski klub Mengeš"
+  facebook = "https://www.facebook.com/akmenges/"
+  copyright = "Copyright © 2020 Atletski klub Mengeš"
+  logo = "/wp-content/uploads/2020/05/klubMengesLogo.png"
+  # Ozadje naslovne vrstice podstrani in noge (enako kot na WordPress strani)
+  pagetitleBg = "/wp-content/uploads/2020/05/4849-scaled.jpg"
+  # Število novic v drsniku "ZADNJE NOVICE" na naslovni strani
+  homeNewsCount = 4
+
+[pagination]
+  pagerSize = 10
+  path = "page"
+
+[taxonomies]
+  category = "categories"
+  author = "authors"
+
+[permalinks]
+  # Nove novice dobijo naslov v enaki obliki kot v WordPressu: /2026/12/01/naslov-novice/
+  [permalinks.page]
+    novice = "/:year/:month/:day/:slug/"
+  [permalinks.term]
+    categories = "/category/:slug/"
+    authors = "/author/:slug/"
+  [permalinks.taxonomy]
+    categories = "/category/"
+    authors = "/author/"
+
+# Glavni meni (enak kot na izvirni strani)
+[[menus.main]]
+  name = "AK Mengeš"
+  pageRef = "/"
+  weight = 10
+[[menus.main]]
+  name = "Novice"
+  pageRef = "/novice"
+  weight = 20
+[[menus.main]]
+  name = "Treningi"
+  pageRef = "/treningi"
+  weight = 30
+[[menus.main]]
+  name = "Rekreativna tekaška vadba odrasli"
+  pageRef = "/rekreativna-tekaska-vadba-odrasli"
+  weight = 40
+[[menus.main]]
+  name = "Trenerji in vaditelji"
+  pageRef = "/trainers-grid"
+  weight = 50
+[[menus.main]]
+  name = "Galerija"
+  pageRef = "/gallery"
+  weight = 60
+[[menus.main]]
+  name = "Info"
+  pageRef = "/about-us-2"
+  weight = 70
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# Vsebina, prenesena iz WordPressa, je shranjena kot .html datoteke.
+[security]
+  allowContent = ['^text/html$', '^text/markdown$']
+
+# Slike iz static/wp-content/uploads so dostopne tudi za Hugojevo obdelavo slik
+# (ostre izreze za seznam novic in drsnik izdela Hugo iz originalov).
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "static/wp-content/uploads"
+    target = "assets/wp-content/uploads"
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.jpeg]
+    quality = 85
+  [imaging.webp]
+    quality = 85

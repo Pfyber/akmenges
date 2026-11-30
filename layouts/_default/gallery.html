@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="page type-page status-publish hentry">
+    <div class="entry-content clearfix">
+<div style="padding: 40px 0;">{{ partial "gallery.html" . }}</div>
+{{ .Content }}
+    </div><!-- .entry-content -->
+</article>
+{{ end }}
+{{ define "scripts" }}
+<link rel="stylesheet" href="/wp-content/plugins/modula-best-grid-gallery/assets/css/front/fancybox.css">
+<link rel="stylesheet" href="/wp-content/plugins/modula-best-grid-gallery/assets/css/front.css">
+<script src="/wp-content/plugins/modula-best-grid-gallery/assets/js/modula-wl.js"></script>
+{{ end }}
