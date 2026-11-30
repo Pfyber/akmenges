@@ -1,0 +1,65 @@
+# Pages CMS (https://pagescms.org) – urejevalnik novic v brskalniku.
+# Nove novice se shranijo v content/novice/cms/ kot Markdown, slike v static/slike/.
+# Stare novice (296 .html datotek, prenesenih iz WordPressa) CMS namenoma ne prikazuje,
+# ker bi jih shranjevanje prek urejevalnika lahko pokvarilo.
+
+media:
+  input: static/slike
+  output: /slike
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: novice
+    label: Novice
+    type: collection
+    path: content/novice/cms
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Naslov
+        type: string
+        required: true
+      - name: date
+        label: Datum objave
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss"
+      - name: image
+        label: Naslovna slika
+        description: Prikazana na vrhu novice, v seznamu novic in v drsniku na naslovni strani.
+        type: image
+      - name: image_alt
+        label: Opis slike
+        description: Kratek opis slike (za slabovidne in iskalnike).
+        type: string
+      - name: summary
+        label: Povzetek (neobvezno)
+        description: Če ga pustite praznega, se povzetek naredi samodejno iz besedila.
+        type: text
+      - name: categories
+        type: string
+        list: true
+        hidden: true
+        default: ["Nekategorizirano"]
+      - name: authors
+        type: string
+        list: true
+        hidden: true
+        default: ["ak_menges"]
+      - name: body
+        label: Besedilo
+        type: rich-text
+
+settings:
+  content:
+    merge: true

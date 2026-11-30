@@ -5,6 +5,8 @@ title = "Atletski klub Mengeš"
 timeZone = "Europe/Ljubljana"
 summaryLength = 55
 enableRobotsTXT = true
+# Objavi tudi novice z datumom v prihodnosti (sicer bi se pojavile šele ob naslednji gradnji po tem času)
+buildFuture = true
 # Vse povezave, ki se začnejo z "/", dobijo polni naslov strani (baseURL).
 # Tako stran deluje tudi v podmapi, npr. https://pfyber.github.io/akmenges/
 canonifyURLs = true
@@ -90,6 +92,10 @@ canonifyURLs = true
   [[module.mounts]]
     source = "static/wp-content/uploads"
     target = "assets/wp-content/uploads"
+  # slike, naložene prek Pages CMS
+  [[module.mounts]]
+    source = "static/slike"
+    target = "assets/slike"
 
 [imaging]
   resampleFilter = "Lanczos"

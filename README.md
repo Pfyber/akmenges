@@ -17,6 +17,16 @@ All 296 news posts and every page linked from the menu are included.
 
 3. Open http://localhost:1313/
 
+## Writing news in the browser (Pages CMS)
+
+1. Go to https://pagescms.org and click **Sign in with GitHub**.
+2. Open the `akmenges` repository (the first time, GitHub asks to install the Pages CMS app on it).
+3. Click **Novice → Add**, fill in the title, date, picture and text, and click **Save**.
+
+The post is live about 2 minutes later; the old version of the site stays online meanwhile.
+The editor is configured in `.pages.yml`. It saves posts to `content/novice/cms/` and pictures to `static/slike/`.
+The 296 posts imported from WordPress are intentionally not shown in the editor; edit those directly on GitHub if needed.
+
 ## Common edits
 
 | What | Where |
